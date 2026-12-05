@@ -1,0 +1,21 @@
+{
+  "pair_id": "jadhav-pair3",
+  "domain": "TODO",
+  "paper_a": {
+    "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+    "authors": "John Yang, Carlos E. Jimenez, Alexander Wettig, Kilian Lieret, Shunyu Yao, Karthik Narasimhan, Ofir Press",
+    "year": 2024,
+    "doi_or_url": "https://arxiv.org/abs/2405.15793v3"
+  },
+  "paper_b": {
+    "title": "SWE-Bench+: Enhanced Coding Benchmark for LLMs",
+    "authors": "Reem Aleithan, Haoran Xue, Mohammad Mahdi Mohajer, Elijah Nnorom, Gias Uddin, Song Wang",
+    "year": 2024,
+    "doi_or_url": "https://arxiv.org/abs/2410.06992v2"
+  },
+  "conflicting_claim": "TODO",
+  "conflict_type": "TODO",
+  "evidence_a": "TODO",
+  "evidence_b": "TODO",
+  "explanation": "TODO"
+}

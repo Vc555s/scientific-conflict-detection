@@ -1,0 +1,21 @@
+# secrets
+.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# downloaded paper PDFs (re-download with scripts/download_papers.sh)
+papers/
+
+# test runs
+outputs/_*/
+results/_*/
+
+# editor / OS files
+.vscode/
+.idea/
+.DS_Store

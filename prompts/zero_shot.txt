@@ -1,0 +1,14 @@
+Below are the abstracts of two scientific papers, Paper A and Paper B.
+
+### Paper A
+$paper_a
+
+### Paper B
+$paper_b
+
+Identify the main scientific claim on which Paper A and Paper B disagree, and classify the type of disagreement.
+
+Return only a JSON object with exactly these three keys:
+- "conflicting_claim": the main claim on which the papers disagree, in one sentence
+- "conflict_type": exactly one of: $label_list
+- "explanation": two to four sentences explaining the disagreement

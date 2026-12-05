@@ -1,0 +1,25 @@
+You will compare two scientific papers, Paper A and Paper B, and determine where and why they disagree.
+
+### Paper A
+$paper_a
+
+### Paper B
+$paper_b
+
+### Conflict types
+$label_definitions
+
+### Instructions
+First, analyse the two papers step by step inside <analysis> tags:
+1. Paper A: state its central claim, the evidence behind it (methods, data, models, metrics) and the direction and size of its main result.
+2. Paper B: state the same for Paper B.
+3. Shared question: name the specific question both papers address. Note whether Paper B refers to, re-tests or responds to Paper A's claim.
+4. Comparison: decide whether the results truly oppose each other, or whether the difference comes from methods, setups, definitions, populations, the size of an effect, or the age of the evidence.
+5. Classification: choose the single conflict type that best explains the disagreement, and briefly say why the closest alternative type fits less well.
+
+Then, inside <answer> tags, return only a JSON object with exactly these three keys:
+- "conflicting_claim": the main claim on which the papers disagree, in one sentence
+- "conflict_type": exactly one of: $label_list
+- "explanation": two to four sentences explaining the disagreement
+
+Do not include anything other than the JSON object inside the <answer> tags.

@@ -1,0 +1,19 @@
+{
+  "pair_id": "jadhav-pair2",
+  "paper_a": {
+    "title": "Retrieval meets Long Context Large Language Models",
+    "authors": "Peng Xu, Wei Ping, Xianchao Wu, Lawrence McAfee, Chen Zhu, Zihan Liu, Sandeep Subramanian, Evelina Bakhturina, Mohammad Shoeybi, Bryan Catanzaro",
+    "year": 2024,
+    "doi_or_url": "https://arxiv.org/abs/2310.03025v2",
+    "venue": "ICLR 2024",
+    "pdf_url": "https://arxiv.org/pdf/2310.03025v2"
+  },
+  "paper_b": {
+    "title": "Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach",
+    "authors": "Zhuowan Li, Cheng Li, Mingyang Zhang, Qiaozhu Mei, Michael Bendersky",
+    "year": 2024,
+    "doi_or_url": "https://doi.org/10.18653/v1/2024.emnlp-industry.66",
+    "venue": "EMNLP 2024 Industry Track",
+    "pdf_url": "https://aclanthology.org/2024.emnlp-industry.66.pdf"
+  }
+}

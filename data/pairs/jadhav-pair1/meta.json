@@ -1,0 +1,19 @@
+{
+  "pair_id": "jadhav-pair1",
+  "paper_a": {
+    "title": "Large Language Models Understand and Can Be Enhanced by Emotional Stimuli",
+    "authors": "Cheng Li, Jindong Wang, Yixuan Zhang, Kaijie Zhu, Wenxin Hou, Jianxun Lian, Fang Luo, Qiang Yang, Xing Xie",
+    "year": 2023,
+    "doi_or_url": "https://arxiv.org/abs/2307.11760v7",
+    "venue": "arXiv preprint",
+    "pdf_url": "https://arxiv.org/pdf/2307.11760v7"
+  },
+  "paper_b": {
+    "title": "Prompt Engineering Techniques for Language Model Reasoning Lack Replicability",
+    "authors": "Laurène Vaugrante, Mathias Niepert, Thilo Hagendorff",
+    "year": 2025,
+    "doi_or_url": "https://openreview.net/forum?id=bgjR5bM44u",
+    "venue": "Transactions on Machine Learning Research (TMLR)",
+    "pdf_url": "https://openreview.net/pdf/a96978ccfdb28dfe58c75739add6eb0bb0a3beed.pdf"
+  }
+}
