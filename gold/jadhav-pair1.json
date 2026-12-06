@@ -1,6 +1,6 @@
 {
   "pair_id": "jadhav-pair1",
-  "domain": "TODO",
+  "domain": "LLM prompt engineering",
   "paper_a": {
     "title": "Large Language Models Understand and Can Be Enhanced by Emotional Stimuli",
     "authors": "Cheng Li, Jindong Wang, Yixuan Zhang, Kaijie Zhu, Wenxin Hou, Jianxun Lian, Fang Luo, Qiang Yang, Xing Xie",
@@ -13,9 +13,9 @@
     "year": 2025,
     "doi_or_url": "https://openreview.net/forum?id=bgjR5bM44u"
   },
-  "conflicting_claim": "TODO",
-  "conflict_type": "TODO",
-  "evidence_a": "TODO",
-  "evidence_b": "TODO",
-  "explanation": "TODO"
+  "conflicting_claim": "Adding emotional stimuli to prompts consistently improves LLM performance on benchmark tasks compared with ordinary prompts.",
+  "conflict_type": "replication_failure",
+  "evidence_a": "Section 2.2.2 and Table 1: the authors report relative improvements of 8.00% on Instruction Induction and 115% on BIG-Bench. When averaged over all 11 emotional stimuli, however, the zero-shot BIG-Bench average for human-designed prompts only improves slightly, from 10.16 to 10.61, as compared to selecting the best stimulus (11.92).",
+  "evidence_b": "Section 3.3, Figure 1 and Appendix C: No significant improvement is obtained for any model and benchmark combination when the conceptual replication is conducted; overall, the increase is only 1% (chi-square = 0.11, p = 0.74). The largest improvement is +8.7% on CommonsenseQA for Llama 3-8B, which is not significant (p = 0.16).",
+  "explanation": "Paper A highlights that some emotional cues were more effective, potentially overemphasizing the anticipated value of just using an arbitrary cue. Paper B randomly selects one of the original emotional suffixes for each task, excluding the suffix 'Are you sure?', and assesses reasoning on hand-validated questions in 5 benchmarks. It also recalculates the BIG-Bench relative improvement from Paper A's own results as 4.42% when averaging over all stimuli. It is a conceptual replication with different tasks and model versions, and therefore it does not contradict all of the original results but raises a question about the consistency of the effect."
 }

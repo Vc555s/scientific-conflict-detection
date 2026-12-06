@@ -1,6 +1,6 @@
 {
   "pair_id": "jadhav-pair2",
-  "domain": "TODO",
+  "domain": "long-context language models",
   "paper_a": {
     "title": "Retrieval meets Long Context Large Language Models",
     "authors": "Peng Xu, Wei Ping, Xianchao Wu, Lawrence McAfee, Chen Zhu, Zihan Liu, Sandeep Subramanian, Evelina Bakhturina, Mohammad Shoeybi, Bryan Catanzaro",
@@ -11,11 +11,11 @@
     "title": "Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach",
     "authors": "Zhuowan Li, Cheng Li, Mingyang Zhang, Qiaozhu Mei, Michael Bendersky",
     "year": 2024,
-    "doi_or_url": "https://doi.org/10.18653/v1/2024.emnlp-industry.66"
+    "doi_or_url": "https://aclanthology.org/2024.emnlp-industry.66/"
   },
-  "conflicting_claim": "TODO",
-  "conflict_type": "TODO",
-  "evidence_a": "TODO",
-  "evidence_b": "TODO",
-  "explanation": "TODO"
+  "conflicting_claim": "Retrieval augmentation can generally improve performance on long-context tasks even when the language model already has an extended context window.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Section 4.1, Table 2: Llama2-70B-32K improves its score from 37.36 to 39.60 when given retrieval, while Llama2-70B-16K without retrieval has a score of 36.78. In addition, Section 4.2, Table 3 reports 43.6 (with retrieval) versus 40.9 (without retrieval) for Llama2-70B-32K, averaged over seven datasets.",
+  "evidence_b": "Section 3.3, Table 1 provides results using Contriever on nine datasets, in which direct long-context input consistently outperforms Retrieval-Augmented Generation (RAG) on average across the three models considered. Specifically, GPT-4o scores 48.67 with long context and 32.60 with RAG, while Gemini-1.5-Pro obtains a score of 49.70 with long context compared to 37.33 with RAG. GPT-3.5-Turbo gets a score of 32.07 with long context and 30.33 with RAG.",
+  "explanation": "Paper A mainly investigates the performance of GPT-43B and Llama2-70B with context windows increased up to 16K or 32K. Such a setting requires the truncation of long documents. Paper B evaluates newer models with significantly larger context windows, namely GPT-4o with 128K and Gemini-1.5-Pro with up to one million tokens, on a partly different benchmark set (six of Paper A's seven datasets are also used in Paper B). The increased context size gives direct access to the original evidence, which is not guaranteed by retrieval, as it can omit relevant portions. Thus, these results contradict the generality of Paper A's conclusions; nevertheless, both papers point to the benefits of the retrieval approach in specific cases."
 }

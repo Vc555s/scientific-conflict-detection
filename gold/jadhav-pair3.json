@@ -1,6 +1,6 @@
 {
   "pair_id": "jadhav-pair3",
-  "domain": "TODO",
+  "domain": "automated software engineering",
   "paper_a": {
     "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
     "authors": "John Yang, Carlos E. Jimenez, Alexander Wettig, Kilian Lieret, Shunyu Yao, Karthik Narasimhan, Ofir Press",
@@ -13,9 +13,9 @@
     "year": 2024,
     "doi_or_url": "https://arxiv.org/abs/2410.06992v2"
   },
-  "conflicting_claim": "TODO",
-  "conflict_type": "TODO",
-  "evidence_a": "TODO",
-  "evidence_b": "TODO",
-  "explanation": "TODO"
+  "conflicting_claim": "SWE-agent with GPT-4 Turbo successfully resolves 12.47% of the issues in the full SWE-bench test set.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Section 5, Table 1: SWE-agent with GPT-4 Turbo solves 286 out of 2,294 SWE-bench instances (12.47%), where an instance counts as solved when it passes the benchmark tests.",
+  "evidence_b": "Section 2 and Table 1: Of 251 patches with confirmed passing tests, 82 (32.67%) were solutions with leakage issues, while 78 (31.08%) passed only because of weak tests. After removing the suspicious patches and counting only the 91 correct fixes out of all 2,294 instances, the resolution rate decreases to 3.97% (abstract, Section 1 and Figure 1(b); Section 2.2 instead states 5.49%, which is inconsistent with Table 1).",
+  "explanation": "Paper A is based on the benchmark tests, and Paper B is based on a manual assessment comparing the generated patches with the original patches and the discussions on the issues. However, some of the patches that passed were actually incomplete or incorrect, or the solution was already given in the issue report or its comments. Paper B therefore argues that the 12.47% reported by Paper A overestimates the actual performance and that only 3.97% are correct fixes. On its new SWE-Bench+ dataset, which contains issues created after the models' training cutoff, the resolution rate drops further to 0.55%."
 }
