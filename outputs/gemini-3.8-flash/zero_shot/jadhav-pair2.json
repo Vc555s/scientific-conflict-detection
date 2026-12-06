@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Long-context language models consistently outperform retrieval-augmented generation in task performance when sufficiently resourced.",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A finds that a standard context model using retrieval-augmentation can achieve comparable performance to models with extended context windows, and that retrieval continues to improve performance even over long-context baselines. In contrast, Paper B finds that long-context models consistently outperform retrieval-augmented generation in terms of average performance across benchmarks when resources are sufficient. This presents a direct contradiction in empirical findings regarding the relative task performance of retrieval-augmented generation versus native long-context processing."
+}

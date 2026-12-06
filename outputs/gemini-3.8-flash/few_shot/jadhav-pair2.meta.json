@@ -1,0 +1,22 @@
+{
+  "pair_id": "jadhav-pair2",
+  "strategy": "few_shot",
+  "provider": "openai_compatible",
+  "model_requested": "gemini-3.8-flash",
+  "model_reported": "gemini-3.8-flash",
+  "temperature_used": null,
+  "prompt_sha256": "343436eb08e4f050cb2148618044116d55c98d91cf946567cdecd3c193e80bbb",
+  "timestamp": "2026-12-06T11:56:54+00:00",
+  "latency_s": 165.98,
+  "usage": {
+    "input_tokens": 1101,
+    "output_tokens": 132
+  },
+  "stop_reason": "stop",
+  "json_found_via": "code_fence",
+  "valid": true,
+  "validation_errors": [],
+  "explanation_sentences": 2,
+  "notes": [],
+  "raw_response": "```json\n{\n  \"conflicting_claim\": \"Long-context language models consistently outperform retrieval-augmented generation on long-context tasks.\",\n  \"conflict_type\": \"contradictory_results\",\n  \"explanation\": \"Paper A finds that a standard LLM with a 4K context window using retrieval-augmentation achieves comparable performance to a finetuned 16K extended-context LLM, and that retrieval improves performance across context lengths. Conversely, Paper B evaluates newer models and benchmarks, concluding that when provided sufficient resources, long-context LLMs consistently outperform retrieval-augmented generation in average performance.\"\n}\n```"
+}

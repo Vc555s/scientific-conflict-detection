@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "SWE-Agent with GPT-4 can autonomously resolve over 12% of practical software engineering issues on SWE-bench.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper A evaluates SWE-agent on the original SWE-bench benchmark and reports a state-of-the-art 12.5% resolution rate. Paper B argues that the SWE-bench evaluation methodology is fundamentally compromised by solution leakage, weak test cases, and pre-cutoff training leakage. When Paper B filters out these flawed instances or evaluates SWE-Agent on a corrected dataset (SWE-bench+), the agent's resolution rate drops drastically to between 0.55% and 3.97%."
+}

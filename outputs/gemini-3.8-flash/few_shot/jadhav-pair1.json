@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Adding emotional stimuli to prompts (EmotionPrompt) significantly improves large language model performance.",
+  "conflict_type": "replication_failure",
+  "explanation": "Paper A introduces EmotionPrompt and reports substantial, statistically notable performance boosts across numerous deterministic and generative tasks when using emotional prompts with various LLMs. In contrast, Paper B conducts a series of replication experiments evaluating prompt engineering techniques, including EmotionPrompting, across multiple LLMs and reasoning benchmarks, finding no statistically significant performance improvements. Paper B attributes the discrepancy to methodological weaknesses in earlier research that undermined the replicability of these techniques."
+}

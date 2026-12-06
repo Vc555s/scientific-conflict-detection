@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Long-context language models consistently outperform retrieval-augmented generation on long-context downstream tasks when adequately resourced.",
+  "conflict_type": "outdated_information",
+  "explanation": "Paper A evaluated earlier LLMs (such as Llama2-70B extended via positional interpolation and GPT-3.5-turbo-16k) and found that retrieval-augmentation achieves comparable or superior performance to long-context windows. In contrast, Paper B evaluates newer-generation models with advanced native long-context capabilities (such as Gemini-1.5 and GPT-4) and finds that long-context processing consistently surpasses retrieval-augmented generation. The earlier finding in Paper A is thus challenged by more recent empirical evidence stemming from rapid improvements in LLM context-handling architectures."
+}

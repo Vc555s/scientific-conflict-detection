@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "SWE-agent reliably resolves approximately 12.5% of real-world software engineering issues on SWE-bench.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper A evaluates SWE-agent on SWE-bench and reports a state-of-the-art pass rate of 12.5% on real-world software engineering tasks. Paper B argues that this result is inflated due to severe methodological flaws in the benchmark, including solution leakage in issue descriptions, inadequate test suites, and model knowledge cutoff overlap. When Paper B filters out these problematic instances or evaluates on a cleaned benchmark (SWE-bench+), SWE-agent's true resolution rate falls to between 0.55% and 3.97%."
+}

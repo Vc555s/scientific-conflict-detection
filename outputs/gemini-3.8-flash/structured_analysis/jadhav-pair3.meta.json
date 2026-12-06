@@ -1,0 +1,22 @@
+{
+  "pair_id": "jadhav-pair3",
+  "strategy": "structured_analysis",
+  "provider": "openai_compatible",
+  "model_requested": "gemini-3.8-flash",
+  "model_reported": "gemini-3.8-flash",
+  "temperature_used": null,
+  "prompt_sha256": "a5efab0761bb8222ec47da6e508bea527055e3549eda928557678e4784539545",
+  "timestamp": "2026-12-06T11:52:02+00:00",
+  "latency_s": 190.36,
+  "usage": {
+    "input_tokens": 1298,
+    "output_tokens": 795
+  },
+  "stop_reason": "stop",
+  "json_found_via": "answer_tag",
+  "valid": true,
+  "validation_errors": [],
+  "explanation_sentences": 3,
+  "notes": [],
+  "raw_response": "<analysis>\n1. **Paper A**:\n   - **Central claim**: SWE-agent, an LM agent equipped with a custom agent-computer interface (ACI), establishes state-of-the-art capability in autonomously solving real-world software engineering tasks.\n   - **Evidence**: Evaluated on SWE-bench and HumanEvalFix; achieved a 12.5% pass@1 resolution rate on SWE-bench and 87.7% on HumanEvalFix.\n   - **Direction/Size**: High capability relative to prior baselines, achieving a 12.5% resolution rate on SWE-bench.\n\n2. **Paper B**:\n   - **Central claim**: The reported performance of SWE-Agent on SWE-bench is heavily inflated due to data quality flaws in the benchmark (solution leakage in issue descriptions, inadequate test suites, and potential training data leakage).\n   - **Evidence**: Manual screening of SWE-Agent + GPT-4's successful patches on SWE-bench revealed that 32.67% had leaked solutions and 31.08% had weak tests; filtering these dropped the resolution rate from 12.47% to 3.97%. On a newly constructed, leakage-free benchmark (SWE-bench+), the resolution rate further dropped to 0.55%.\n   - **Direction/Size**: SWE-Agent's genuine issue-resolution ability is substantially lower (0.55%–3.97%) than reported on standard SWE-bench.\n\n3. **Shared question**: What is the true capability and resolution rate of SWE-Agent (with GPT-4) in autonomously resolving real-world software engineering tasks? Paper B directly responds to and investigates the SWE-Agent + GPT-4 results reported in Paper A and on the SWE-bench leaderboard.\n\n4. **Comparison**: Paper A takes SWE-bench's evaluation setup at face value to measure agent capability, obtaining a 12.5% pass rate. Paper B identifies fundamental methodological flaws in the benchmark itself—specifically data leakage and weak verification tests. When using a rigorous evaluation methodology (filtering problematic instances or evaluating on SWE-bench+), the agent's performance drops by an order of magnitude. Thus, differences in dataset construction and evaluation methodology lead to fundamentally different assessments of the agent's real-world problem-solving ability.\n\n5. **Classification**:\n   - **Conflict type**: `methodological_disagreement`.\n   - **Why closest alternative fits less well**: `replication_failure` does not apply because Paper B does not claim SWE-agent fails to achieve ~12.5% on the original, uncleaned SWE-bench; rather, Paper B examines those exact successful runs and demonstrates that the evaluation protocol and benchmark dataset itself are methodologically flawed. `effect_size_disagreement` is less appropriate because the core debate is not merely numerical variance, but a critique of benchmark validity and experimental data quality.\n</analysis>\n\n<answer>\n{\n  \"conflicting_claim\": \"SWE-Agent with GPT-4 can autonomously resolve over 12% of practical software engineering issues on SWE-bench.\",\n  \"conflict_type\": \"methodological_disagreement\",\n  \"explanation\": \"Paper A evaluates SWE-agent on the original SWE-bench benchmark and reports a state-of-the-art 12.5% resolution rate. Paper B argues that the SWE-bench evaluation methodology is fundamentally compromised by solution leakage, weak test cases, and pre-cutoff training leakage. When Paper B filters out these flawed instances or evaluates SWE-Agent on a corrected dataset (SWE-bench+), the agent's resolution rate drops drastically to between 0.55% and 3.97%.\"\n}\n</answer>"
+}

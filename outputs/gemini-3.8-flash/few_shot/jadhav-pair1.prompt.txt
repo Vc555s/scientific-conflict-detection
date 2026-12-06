@@ -1,0 +1,38 @@
+[SYSTEM]
+You are an expert reviewer of scientific literature. You compare research papers carefully and base your judgements only on the text you are given.
+
+[USER]
+Your task is to identify the main scientific claim on which two papers, Paper A and Paper B, disagree, and to classify the type of disagreement.
+
+### Conflict types
+- contradictory_results: The studies report opposing findings for the same question.
+- methodological_disagreement: Differences in methods, data, or experimental setups lead to different conclusions.
+- replication_failure: A later study cannot reproduce a result reported by an earlier study.
+- definition_scope_mismatch: The apparent conflict may come from different definitions, populations, or conditions.
+- effect_size_disagreement: Both studies find an effect in the same direction but estimate very different magnitudes.
+- outdated_information: A claim from an earlier paper is challenged by more recent evidence.
+
+### Worked example
+(The two papers in this example are invented for illustration.)
+
+#### Paper A
+We study the effect of fully remote work on employee productivity in a randomised trial with 1,200 call-centre employees of a large travel agency. Employees randomly assigned to work from home handled 13% more calls per shift than office-based colleagues over nine months, while quit rates fell by half. We conclude that remote work increases productivity.
+
+#### Paper B
+Does remote work make employees more productive? We analyse three years of version-control and code-review data from 85 software engineering teams at four technology firms that switched to fully remote work. After the switch, the number of cross-team code contributions fell by 25% and the time to merge new features rose by 18%. We conclude that remote work reduces productivity in collaborative knowledge work.
+
+#### Answer
+{"conflicting_claim": "Fully remote work increases employee productivity.", "conflict_type": "definition_scope_mismatch", "explanation": "Paper A finds that remote work raises productivity, while Paper B finds that it lowers productivity. However, Paper A studies individual call-centre workers and measures productivity as calls handled per shift, whereas Paper B studies collaborative software teams and measures cross-team contributions and merge times. The apparent contradiction therefore largely stems from different populations and different definitions of productivity rather than directly opposing results."}
+
+### Your task
+
+#### Paper A
+Emotional intelligence significantly impacts our daily behaviors and interactions. Although Large Language Models (LLMs) are increasingly viewed as a stride toward artificial general intelligence, exhibiting impressive performance in numerous tasks, it is still uncertain if LLMs can genuinely grasp psychological emotional stimuli. Understanding and responding to emotional cues gives humans a distinct advantage in problem-solving. In this paper, we take the first step towards exploring the ability of LLMs to understand emotional stimuli. To this end, we first conduct automatic experiments on 45 tasks using various LLMs, including Flan-T5-Large, Vicuna, Llama 2, BLOOM, ChatGPT, and GPT-4. Our tasks span deterministic and generative applications that represent comprehensive evaluation scenarios. Our automatic experiments show that LLMs have a grasp of emotional intelligence, and their performance can be improved with emotional prompts (which we call "EmotionPrompt" that combines the original prompt with emotional stimuli), e.g., 8.00% relative performance improvement in Instruction Induction and 115% in BIG-Bench. In addition to those deterministic tasks that can be automatically evaluated using existing metrics, we conducted a human study with 106 participants to assess the quality of generative tasks using both vanilla and emotional prompts. Our human study results demonstrate that EmotionPrompt significantly boosts the performance of generative tasks (10.9% average improvement in terms of performance, truthfulness, and responsibility metrics). We provide an in-depth discussion regarding why EmotionPrompt works for LLMs and the factors that may influence its performance. We posit that EmotionPrompt heralds a novel avenue for exploring interdisciplinary social science knowledge for human-LLMs interaction.
+
+#### Paper B
+As large language models (LLMs) are integrated into everyday applications, research into prompt engineering techniques (PET) to improve these models' behavior has surged. However, clear methodological guidelines for evaluating these techniques are lacking. This raises concerns about the replicability and generalizability of the prompt engineering techniques' benefits. We support our concerns with a series of replication experiments focused on zero-shot prompt engineering techniques purported to influence reasoning abilities in LLMs. We tested GPT-3.5, GPT-4o, Gemini 1.5 Pro, Claude 3 Opus, Llama 3, Vicuna, and BLOOM on the chain-of-thought, Sandbagging, EmotionPrompting, Re-Reading, Rephrase-and-Respond (RaR), and ExpertPrompting prompt engineering techniques. We applied them on manually double-checked subsets of reasoning benchmarks including CommonsenseQA, CRT, NumGLUE, ScienceQA, and StrategyQA. Our findings reveal a general lack of statistically significant differences across nearly all techniques tested, highlighting, among others, several methodological weaknesses in previous research. To counter these issues, we propose recommendations for establishing sound benchmarks, and designing rigorous experimental frameworks to ensure accurate and reliable assessments of model outputs.
+
+Return only a JSON object with exactly these three keys, in the same format as the example answer:
+- "conflicting_claim": the main claim on which the papers disagree, in one sentence
+- "conflict_type": exactly one of: "contradictory_results", "methodological_disagreement", "replication_failure", "definition_scope_mismatch", "effect_size_disagreement", "outdated_information"
+- "explanation": two to four sentences explaining the disagreement

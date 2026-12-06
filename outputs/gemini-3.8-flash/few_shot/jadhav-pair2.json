@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Long-context language models consistently outperform retrieval-augmented generation on long-context tasks.",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A finds that a standard LLM with a 4K context window using retrieval-augmentation achieves comparable performance to a finetuned 16K extended-context LLM, and that retrieval improves performance across context lengths. Conversely, Paper B evaluates newer models and benchmarks, concluding that when provided sufficient resources, long-context LLMs consistently outperform retrieval-augmented generation in average performance."
+}

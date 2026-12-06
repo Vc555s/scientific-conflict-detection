@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Applying emotional stimuli to prompts (EmotionPrompting) significantly enhances LLM reasoning performance.",
+  "conflict_type": "replication_failure",
+  "explanation": "Paper A claims that adding emotional stimuli to prompts significantly boosts LLM performance across both automatic benchmarks and human-evaluated tasks. In contrast, Paper B conducts replication experiments testing several prompt engineering techniques, explicitly including EmotionPrompting, across multiple LLMs and reasoning benchmarks. Paper B fails to reproduce the reported benefits, finding no statistically significant performance improvements and citing methodological weaknesses in earlier studies."
+}

@@ -1,0 +1,34 @@
+[SYSTEM]
+You are an expert reviewer of scientific literature. You compare research papers carefully and base your judgements only on the text you are given.
+
+[USER]
+You will compare two scientific papers, Paper A and Paper B, and determine where and why they disagree.
+
+### Paper A
+Emotional intelligence significantly impacts our daily behaviors and interactions. Although Large Language Models (LLMs) are increasingly viewed as a stride toward artificial general intelligence, exhibiting impressive performance in numerous tasks, it is still uncertain if LLMs can genuinely grasp psychological emotional stimuli. Understanding and responding to emotional cues gives humans a distinct advantage in problem-solving. In this paper, we take the first step towards exploring the ability of LLMs to understand emotional stimuli. To this end, we first conduct automatic experiments on 45 tasks using various LLMs, including Flan-T5-Large, Vicuna, Llama 2, BLOOM, ChatGPT, and GPT-4. Our tasks span deterministic and generative applications that represent comprehensive evaluation scenarios. Our automatic experiments show that LLMs have a grasp of emotional intelligence, and their performance can be improved with emotional prompts (which we call "EmotionPrompt" that combines the original prompt with emotional stimuli), e.g., 8.00% relative performance improvement in Instruction Induction and 115% in BIG-Bench. In addition to those deterministic tasks that can be automatically evaluated using existing metrics, we conducted a human study with 106 participants to assess the quality of generative tasks using both vanilla and emotional prompts. Our human study results demonstrate that EmotionPrompt significantly boosts the performance of generative tasks (10.9% average improvement in terms of performance, truthfulness, and responsibility metrics). We provide an in-depth discussion regarding why EmotionPrompt works for LLMs and the factors that may influence its performance. We posit that EmotionPrompt heralds a novel avenue for exploring interdisciplinary social science knowledge for human-LLMs interaction.
+
+### Paper B
+As large language models (LLMs) are integrated into everyday applications, research into prompt engineering techniques (PET) to improve these models' behavior has surged. However, clear methodological guidelines for evaluating these techniques are lacking. This raises concerns about the replicability and generalizability of the prompt engineering techniques' benefits. We support our concerns with a series of replication experiments focused on zero-shot prompt engineering techniques purported to influence reasoning abilities in LLMs. We tested GPT-3.5, GPT-4o, Gemini 1.5 Pro, Claude 3 Opus, Llama 3, Vicuna, and BLOOM on the chain-of-thought, Sandbagging, EmotionPrompting, Re-Reading, Rephrase-and-Respond (RaR), and ExpertPrompting prompt engineering techniques. We applied them on manually double-checked subsets of reasoning benchmarks including CommonsenseQA, CRT, NumGLUE, ScienceQA, and StrategyQA. Our findings reveal a general lack of statistically significant differences across nearly all techniques tested, highlighting, among others, several methodological weaknesses in previous research. To counter these issues, we propose recommendations for establishing sound benchmarks, and designing rigorous experimental frameworks to ensure accurate and reliable assessments of model outputs.
+
+### Conflict types
+- contradictory_results: The studies report opposing findings for the same question.
+- methodological_disagreement: Differences in methods, data, or experimental setups lead to different conclusions.
+- replication_failure: A later study cannot reproduce a result reported by an earlier study.
+- definition_scope_mismatch: The apparent conflict may come from different definitions, populations, or conditions.
+- effect_size_disagreement: Both studies find an effect in the same direction but estimate very different magnitudes.
+- outdated_information: A claim from an earlier paper is challenged by more recent evidence.
+
+### Instructions
+First, analyse the two papers step by step inside <analysis> tags:
+1. Paper A: state its central claim, the evidence behind it (methods, data, models, metrics) and the direction and size of its main result.
+2. Paper B: state the same for Paper B.
+3. Shared question: name the specific question both papers address. Note whether Paper B refers to, re-tests or responds to Paper A's claim.
+4. Comparison: decide whether the results truly oppose each other, or whether the difference comes from methods, setups, definitions, populations, the size of an effect, or the age of the evidence.
+5. Classification: choose the single conflict type that best explains the disagreement, and briefly say why the closest alternative type fits less well.
+
+Then, inside <answer> tags, return only a JSON object with exactly these three keys:
+- "conflicting_claim": the main claim on which the papers disagree, in one sentence
+- "conflict_type": exactly one of: "contradictory_results", "methodological_disagreement", "replication_failure", "definition_scope_mismatch", "effect_size_disagreement", "outdated_information"
+- "explanation": two to four sentences explaining the disagreement
+
+Do not include anything other than the JSON object inside the <answer> tags.

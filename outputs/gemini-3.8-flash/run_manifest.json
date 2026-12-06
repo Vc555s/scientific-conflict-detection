@@ -1,0 +1,29 @@
+{
+  "invocations": [
+    {
+      "run_name": "gemini-3.8-flash",
+      "provider": "openai_compatible",
+      "model_requested": "gemini-3.8-flash",
+      "temperature": null,
+      "max_tokens": 8192,
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "strategies": [
+        "zero_shot",
+        "structured_analysis",
+        "few_shot"
+      ],
+      "pairs": [
+        "jadhav-pair1",
+        "jadhav-pair2",
+        "jadhav-pair3"
+      ],
+      "system_prompt_sha256": "39bd12f91ed8ea5eab0e2537c1d9f0c0009de5d2e593282447d0a0531d9a142d",
+      "git_commit": "b0d92d353b9baae420aad349b8623a7334fbba60",
+      "package_version": "1.0.0",
+      "python": "3.14.3",
+      "started_at": "2026-12-06T11:29:11+00:00",
+      "dry_run": false,
+      "finished_at": "2026-12-06T11:58:30+00:00"
+    }
+  ]
+}

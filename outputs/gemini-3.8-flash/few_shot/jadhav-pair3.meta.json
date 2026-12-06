@@ -1,0 +1,22 @@
+{
+  "pair_id": "jadhav-pair3",
+  "strategy": "few_shot",
+  "provider": "openai_compatible",
+  "model_requested": "gemini-3.8-flash",
+  "model_reported": "gemini-3.8-flash",
+  "temperature_used": null,
+  "prompt_sha256": "970447c17db9391e6a76d39aa447598f279bc5ceda7264690d41fc79eeac5790",
+  "timestamp": "2026-12-06T11:58:30+00:00",
+  "latency_s": 96.51,
+  "usage": {
+    "input_tokens": 1418,
+    "output_tokens": 177
+  },
+  "stop_reason": "stop",
+  "json_found_via": "code_fence",
+  "valid": true,
+  "validation_errors": [],
+  "explanation_sentences": 3,
+  "notes": [],
+  "raw_response": "```json\n{\n  \"conflicting_claim\": \"SWE-agent reliably resolves approximately 12.5% of real-world software engineering issues on SWE-bench.\",\n  \"conflict_type\": \"methodological_disagreement\",\n  \"explanation\": \"Paper A evaluates SWE-agent on SWE-bench and reports a state-of-the-art pass rate of 12.5% on real-world software engineering tasks. Paper B argues that this result is inflated due to severe methodological flaws in the benchmark, including solution leakage in issue descriptions, inadequate test suites, and model knowledge cutoff overlap. When Paper B filters out these problematic instances or evaluates on a cleaned benchmark (SWE-bench+), SWE-agent's true resolution rate falls to between 0.55% and 3.97%.\"\n}\n```"
+}

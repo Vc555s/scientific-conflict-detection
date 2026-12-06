@@ -1,0 +1,22 @@
+{
+  "pair_id": "jadhav-pair1",
+  "strategy": "few_shot",
+  "provider": "openai_compatible",
+  "model_requested": "gemini-3.8-flash",
+  "model_reported": "gemini-3.8-flash",
+  "temperature_used": null,
+  "prompt_sha256": "d9f4e732f4d16bb02cba8c71bab5fc0acca9cb4338f2a1c7b6180823b40b01cd",
+  "timestamp": "2026-12-06T11:54:08+00:00",
+  "latency_s": 126.15,
+  "usage": {
+    "input_tokens": 1177,
+    "output_tokens": 135
+  },
+  "stop_reason": "stop",
+  "json_found_via": "code_fence",
+  "valid": true,
+  "validation_errors": [],
+  "explanation_sentences": 3,
+  "notes": [],
+  "raw_response": "```json\n{\n  \"conflicting_claim\": \"Adding emotional stimuli to prompts (EmotionPrompt) significantly improves large language model performance.\",\n  \"conflict_type\": \"replication_failure\",\n  \"explanation\": \"Paper A introduces EmotionPrompt and reports substantial, statistically notable performance boosts across numerous deterministic and generative tasks when using emotional prompts with various LLMs. In contrast, Paper B conducts a series of replication experiments evaluating prompt engineering techniques, including EmotionPrompting, across multiple LLMs and reasoning benchmarks, finding no statistically significant performance improvements. Paper B attributes the discrepancy to methodological weaknesses in earlier research that undermined the replicability of these techniques.\"\n}\n```"
+}

@@ -1,0 +1,34 @@
+[SYSTEM]
+You are an expert reviewer of scientific literature. You compare research papers carefully and base your judgements only on the text you are given.
+
+[USER]
+You will compare two scientific papers, Paper A and Paper B, and determine where and why they disagree.
+
+### Paper A
+Language model (LM) agents are increasingly being used to automate complicated tasks in digital environments. Just as humans benefit from powerful software applications, such as integrated development environments, for complex tasks like software engineering, we posit that LM agents represent a new category of end users with their own needs and abilities, and would benefit from specially-built interfaces to the software they use. We investigate how interface design affects the performance of language model agents. As a result of this exploration, we introduce SWE-agent: a system that facilitates LM agents to autonomously use computers to solve software engineering tasks. SWE-agent's custom agent-computer interface (ACI) significantly enhances an agent's ability to create and edit code files, navigate entire repositories, and execute tests and other programs. We evaluate SWE-agent on SWE-bench and HumanEvalFix, achieving state-of-the-art performance on both with a pass@1 rate of 12.5% and 87.7%, respectively, far exceeding the previous state-of-the-art achieved with non-interactive LMs. Finally, we provide insight on how the design of the ACI can impact agents' behavior and performance.
+
+### Paper B
+Large Language Models (LLMs) in Software Engineering (SE) can offer assistance for coding. To facilitate a rigorous evaluation of LLMs in practical coding contexts, Carlos et al. introduced the SWE-bench dataset, which comprises 2,294 real-world GitHub issues and their corresponding pull requests, collected from 12 widely used Python repositories. Several impressive LLM-based toolkits recently are developed and evaluated on this dataset. However, a systematic evaluation of the quality of SWE-bench remains missing. In this paper, we addressed this gap by presenting an empirical analysis of the SWE-bench dataset. We conducted a manual screening of instances where SWE-Agent + GPT-4 successfully resolved issues by comparing the model-generated patches with the actual pull requests. SWE-Agent+GPT-4 was at the top of SWE-bench leaderboard during the time of our study. Our analysis reveals some critical issues with the SWE-bench dataset: 1) 32.67% of the successful patches involve "cheating" as the solutions were directly provided in the issue report or the comments. We refer to as 'solution leakage' problem. 2) 31.08% of the passed patches are suspicious patches due to weak test cases, i.e., the tests were not adequate to verify the correctness of a patch. When we filtered out these problematic issues, the resolution rate of SWE-Agent+GPT-4 drops from 12.47% to 3.97%. We also observed that the same data quality issues also exist in the two variants of SWE-bench, i.e., SWE-bench Lite and SWE-Bench Verified. In addition, over 94% of the issues were created before LLM's knowledge cutoff dates, posing potential data leakage issues. The critical problem in the current versions of SWE-bench dataset motivated us to refine it to build a more rigorous evaluation dataset SWE-Bench+. We created SWE-bench+ by collecting GitHub issues that were created after the training cutoff dates of the LLMs to prevent the potential data leakage problem. We also ensure that the issues collected do not contain solutions in their reports or comments. After carefully analyzing the passed instances from the SWE-Agent + GPT-4 model with the new dataset, SWE-Bench+, we observed a decline in the pass rate, dropping from 3.97% (as seen on the refined SWE-Bench) to a resolution rate of 0.55%. We further evaluated SWE-RAG + GPT-4, SWE-RAG + GPT-3.5, and AutoCodeRover + GPT-4o models on the new dataset to verify our findings, where the resolution rates of the models drop significantly, which are 0.73%, 0.55%, and 3.83%, respectively.
+
+### Conflict types
+- contradictory_results: The studies report opposing findings for the same question.
+- methodological_disagreement: Differences in methods, data, or experimental setups lead to different conclusions.
+- replication_failure: A later study cannot reproduce a result reported by an earlier study.
+- definition_scope_mismatch: The apparent conflict may come from different definitions, populations, or conditions.
+- effect_size_disagreement: Both studies find an effect in the same direction but estimate very different magnitudes.
+- outdated_information: A claim from an earlier paper is challenged by more recent evidence.
+
+### Instructions
+First, analyse the two papers step by step inside <analysis> tags:
+1. Paper A: state its central claim, the evidence behind it (methods, data, models, metrics) and the direction and size of its main result.
+2. Paper B: state the same for Paper B.
+3. Shared question: name the specific question both papers address. Note whether Paper B refers to, re-tests or responds to Paper A's claim.
+4. Comparison: decide whether the results truly oppose each other, or whether the difference comes from methods, setups, definitions, populations, the size of an effect, or the age of the evidence.
+5. Classification: choose the single conflict type that best explains the disagreement, and briefly say why the closest alternative type fits less well.
+
+Then, inside <answer> tags, return only a JSON object with exactly these three keys:
+- "conflicting_claim": the main claim on which the papers disagree, in one sentence
+- "conflict_type": exactly one of: "contradictory_results", "methodological_disagreement", "replication_failure", "definition_scope_mismatch", "effect_size_disagreement", "outdated_information"
+- "explanation": two to four sentences explaining the disagreement
+
+Do not include anything other than the JSON object inside the <answer> tags.

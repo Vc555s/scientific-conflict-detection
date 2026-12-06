@@ -1,0 +1,22 @@
+{
+  "pair_id": "jadhav-pair1",
+  "strategy": "structured_analysis",
+  "provider": "openai_compatible",
+  "model_requested": "gemini-3.8-flash",
+  "model_reported": "gemini-3.8-flash",
+  "temperature_used": null,
+  "prompt_sha256": "208fc6ea7b9394d26c3f356f867b512c6a74fec5bfe5c16196abdb6ab49b8dd5",
+  "timestamp": "2026-12-06T11:45:18+00:00",
+  "latency_s": 228.02,
+  "usage": {
+    "input_tokens": 1057,
+    "output_tokens": 652
+  },
+  "stop_reason": "stop",
+  "json_found_via": "answer_tag",
+  "valid": true,
+  "validation_errors": [],
+  "explanation_sentences": 3,
+  "notes": [],
+  "raw_response": "<analysis>\n1. Paper A:\n- Central claim: Incorporating emotional stimuli into prompts (\"EmotionPrompt\") significantly enhances the performance, truthfulness, and responsibility of LLMs across both deterministic and generative tasks.\n- Evidence: Automatic evaluation across 45 tasks (Instruction Induction, BIG-Bench) and a human study with 106 participants, testing models including Flan-T5-Large, Vicuna, Llama 2, BLOOM, ChatGPT, and GPT-4.\n- Direction and size: Demonstrates substantial positive gains, such as an 8.00% relative improvement on Instruction Induction, 115% on BIG-Bench, and a 10.9% average improvement across generative task metrics.\n\n2. Paper B:\n- Central claim: Many widely cited zero-shot prompt engineering techniques, specifically including EmotionPrompting, do not yield statistically significant performance gains when evaluated rigorously.\n- Evidence: Systematic replication experiments across models (GPT-3.5, GPT-4o, Gemini 1.5 Pro, Claude 3 Opus, Llama 3, Vicuna, BLOOM) evaluated on manually double-checked subsets of reasoning benchmarks (CommonsenseQA, CRT, NumGLUE, ScienceQA, StrategyQA).\n- Direction and size: Finds a null effect—a general lack of statistically significant performance differences compared to baseline prompts.\n\n3. Shared question:\n- Does adding emotional stimuli to prompts (EmotionPrompt / EmotionPrompting) meaningfully improve large language model performance on reasoning and evaluation tasks? Paper B directly re-evaluates the claims of Paper A as part of a replication study on zero-shot prompt engineering techniques.\n\n4. Comparison:\n- Paper A claims significant performance boosts from EmotionPrompt, while Paper B performs replication experiments specifically testing EmotionPrompting and finds that the purported performance improvements fail to reach statistical significance. Paper B directly attributes this disparity to methodological weaknesses in the original evaluations.\n\n5. Classification:\n- The conflict type is \"replication_failure\". Paper B explicitly sets out to conduct replication experiments of previously proposed prompt engineering techniques, including EmotionPrompting, and is unable to reproduce the positive effects reported by Paper A.\n- \"contradictory_results\" is less specific, as Paper B explicitly frames its work as a replication study assessing the reproducibility of prior claims. \"methodological_disagreement\" describes the underlying reason Paper B provides, but the core relationship between the papers is that an explicit replication attempt failed to confirm earlier findings.\n</analysis>\n\n<answer>\n{\n  \"conflicting_claim\": \"Applying emotional stimuli to prompts (EmotionPrompting) significantly enhances LLM reasoning performance.\",\n  \"conflict_type\": \"replication_failure\",\n  \"explanation\": \"Paper A claims that adding emotional stimuli to prompts significantly boosts LLM performance across both automatic benchmarks and human-evaluated tasks. In contrast, Paper B conducts replication experiments testing several prompt engineering techniques, explicitly including EmotionPrompting, across multiple LLMs and reasoning benchmarks. Paper B fails to reproduce the reported benefits, finding no statistically significant performance improvements and citing methodological weaknesses in earlier studies.\"\n}\n</answer>"
+}

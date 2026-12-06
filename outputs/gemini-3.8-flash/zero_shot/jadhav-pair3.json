@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "SWE-agent achieves a genuine 12.5% resolution rate on SWE-bench software engineering tasks.",
+  "conflict_type": "effect_size_disagreement",
+  "explanation": "Paper A claims that SWE-agent achieves a state-of-the-art pass@1 rate of 12.5% on SWE-bench, highlighting its effectiveness in autonomously solving software engineering tasks. In contrast, Paper B finds that after filtering out issues compromised by solution leakage and weak test cases, SWE-agent's resolution rate drops significantly to 3.97%, and further plummets to 0.55% on an uncompromised dataset (SWE-Bench+). Consequently, while both papers observe that SWE-agent can solve tasks, they sharply disagree on the true magnitude of its success rate."
+}
