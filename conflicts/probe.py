@@ -30,14 +30,19 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--provider", choices=PROVIDERS, required=True)
     p.add_argument("--model", required=True)
-    p.add_argument("--temperature", type=float, default=0.0)
+    temp = p.add_mutually_exclusive_group()
+    temp.add_argument("--temperature", type=float, default=0.0)
+    temp.add_argument("--no-temperature", action="store_true",
+                      help="Send no temperature; the provider's default sampling is used.")
+    p.add_argument("--max-tokens", type=int, default=4096)
     p.add_argument("--base-url", default=None)
     p.add_argument("--run-name", default=None)
     args = p.parse_args(argv)
     load_dotenv()
 
-    client = LLMClient(args.provider, args.model, temperature=args.temperature,
-                       max_tokens=1024, base_url=args.base_url)
+    temperature = None if args.no_temperature else args.temperature
+    client = LLMClient(args.provider, args.model, temperature=temperature,
+                       max_tokens=args.max_tokens, base_url=args.base_url)
     out_dir = OUTPUTS_DIR / (args.run_name or slug(args.model)) / "probe"
     out_dir.mkdir(parents=True, exist_ok=True)
     for pair in load_pairs():

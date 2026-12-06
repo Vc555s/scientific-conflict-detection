@@ -57,14 +57,21 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--model", required=True, help="Model name as the provider expects it.")
     p.add_argument("--strategies", nargs="+", default=list(STRATEGIES), choices=list(STRATEGIES))
     p.add_argument("--pairs", nargs="+", default=None, help="Pair ids (default: all in data/pairs).")
-    p.add_argument("--temperature", type=float, default=0.0,
-                   help="Sampling temperature (default 0 for reproducibility).")
-    p.add_argument("--max-tokens", type=int, default=2048)
+    temp = p.add_mutually_exclusive_group()
+    temp.add_argument("--temperature", type=float, default=0.0,
+                      help="Sampling temperature (default 0 for reproducibility).")
+    temp.add_argument("--no-temperature", action="store_true",
+                      help="Send no temperature; the provider's default sampling is used.")
+    p.add_argument("--max-tokens", type=int, default=2048,
+                   help="Output token limit (includes thinking tokens for reasoning models).")
     p.add_argument("--base-url", default=None, help="Server URL for provider openai_compatible.")
     p.add_argument("--run-name", default=None, help="Output folder name (default: model name).")
     p.add_argument("--overwrite", action="store_true", help="Re-query even if an output already exists.")
     p.add_argument("--dry-run", action="store_true", help="Write the prompts only; do not call any model.")
-    return p.parse_args(argv)
+    args = p.parse_args(argv)
+    if args.no_temperature:
+        args.temperature = None
+    return args
 
 
 def main(argv: list[str] | None = None) -> int:

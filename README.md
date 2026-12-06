@@ -78,7 +78,9 @@ cp .env.example .env               # then add your API key(s) to .env
           --base-url http://localhost:11434/v1     # e.g. Ollama or vLLM
    ```
    Useful options: `--strategies zero_shot few_shot`, `--pairs jadhav-pair1`, `--run-name myrun`,
-   `--dry-run` (write prompts only, no API calls), `--overwrite` (re-query existing outputs).
+   `--dry-run` (write prompts only, no API calls), `--overwrite` (re-query existing outputs),
+   `--no-temperature` (send no temperature, use the provider's default sampling),
+   `--max-tokens N` (output limit, default 2048; for reasoning models it includes thinking tokens).
 3. **Build the scoring sheet**, then fill in `claim_correct` (yes / partial / no),
    `explanation_score` (1-5) and `notes` in `results/<run>/evaluation.csv`
    (`results/<run>/review.md` shows gold and model answers side by side):
@@ -93,6 +95,7 @@ cp .env.example .env               # then add your API key(s) to .env
    ```bash
    python -m conflicts.probe --provider <provider> --model <model-name>
    ```
+   The probe accepts the same `--no-temperature` and `--max-tokens` options (default 4096).
 
 Run the tests with `python -m pytest -q`.
 
@@ -105,6 +108,9 @@ Run the tests with `python -m pytest -q`.
   parameters (since API version 2026-10-21), so its models run with provider-default sampling and their
   outputs may vary between runs; the committed outputs are the ones evaluated. If an OpenAI model rejects a
   custom temperature, the run falls back to the default and records this in `.meta.json`.
+- With `--no-temperature` no sampling parameter is sent; `run_manifest.json` records `"temperature": null`
+  and each `.meta.json` records `"temperature_used": null`. Use this for models whose provider recommends
+  default sampling (e.g. Gemini 3.x).
 - Outputs are never re-queried unless `--overwrite` is given, so re-running the pipeline does not silently
   change the evaluated results.
 - Outputs that break the format rules (not valid JSON, wrong keys, unknown label, explanation not 2-4
